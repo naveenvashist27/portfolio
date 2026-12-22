@@ -124,6 +124,12 @@ h2 em { font-style: normal; color: var(--accent); }
 .chips { display: flex; flex-wrap: wrap; gap: .45rem; }
 .chips span { font-size: .78rem; padding: .25rem .7rem; border-radius: 999px; background: rgba(139,155,255,.1); border: 1px solid rgba(139,155,255,.2); color: #c3caff; }
 
+.oss-head { margin-top: 4.5rem; }
+.oss-head h3 { font-size: 1.6rem; }
+.oss-head + .cards { margin-top: 1.6rem; }
+.card-links { display: flex; gap: 1.2rem; margin-top: 1rem; font-size: .9rem; }
+.card-links a { color: var(--accent); font-weight: 600; }
+.card-links a:hover { text-decoration: underline; }
 .more { margin-top: 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .more h3 { grid-column: 1 / -1; font-size: 1.1rem; color: var(--muted); font-weight: 600; }
 .mini { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.2rem 1.4rem; transition: .2s; }

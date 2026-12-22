@@ -216,17 +216,97 @@
           </article>
         </div>
 
+        <div class="reveal oss-head">
+          <h3>Open-source projects</h3>
+          <p class="sub-lead">My own projects, with public source, tests and CI.</p>
+        </div>
+
+        <div class="cards">
+          <article class="card reveal">
+            <p class="card-tag">Full-Stack · Live</p>
+            <h3>IIPS Placement Portal</h3>
+            <p>Campus placement platform for students, placement-cell members and the TPO, in production for my institute.</p>
+            <ul>
+              <li>Role-based access with Google sign-in, staff approval and a signed campus geofence pass.</li>
+              <li>Resume PDF parsing with skill extraction, fuzzy duplicate detection for interview questions, analytics and an audit log.</li>
+              <li>83 backend tests on Postgres, Alembic migrations, Docker Compose and GitHub Actions CI.</li>
+            </ul>
+            <div class="chips"><span>FastAPI</span><span>PostgreSQL</span><span>React 19</span><span>Docker</span></div>
+            <p class="card-links"><a href="https://iips-placement-portal.vercel.app" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/naveenvashist27/placement-portal" target="_blank" rel="noopener">Code ↗</a></p>
+          </article>
+
+          <article class="card reveal">
+            <p class="card-tag">Sales Intelligence</p>
+            <h3>Lead Intelligence Engine</h3>
+            <p>Finds and ranks business leads with an explainable score, so sales teams know who to call first and why.</p>
+            <ul>
+              <li>Five-factor scoring (business fit, service relevance, digital presence, location, data completeness) with versioned weights.</li>
+              <li>Lead pipeline, CSV import, filters and stats behind a JWT-protected API; 33 tests.</li>
+            </ul>
+            <div class="chips"><span>FastAPI</span><span>Next.js</span><span>PostgreSQL</span><span>Alembic</span></div>
+            <p class="card-links"><a href="https://github.com/naveenvashist27/Lead-Intelligence" target="_blank" rel="noopener">Code ↗</a></p>
+          </article>
+
+          <article class="card reveal">
+            <p class="card-tag">NLP · Hiring</p>
+            <h3>Resume Analyser</h3>
+            <p>Scores and ranks resumes against a job description, and explains every score.</p>
+            <ul>
+              <li>Skill coverage plus TF-IDF similarity, alias-aware matching and a keyword-stuffing guard.</li>
+              <li>PDF/DOCX upload, batch ranking API, CLI and Streamlit UI; 27 tests, Docker and CI.</li>
+            </ul>
+            <div class="chips"><span>Python</span><span>scikit-learn</span><span>FastAPI</span><span>Streamlit</span></div>
+            <p class="card-links"><a href="https://github.com/naveenvashist27/Resume-analyser" target="_blank" rel="noopener">Code ↗</a></p>
+          </article>
+
+          <article class="card reveal">
+            <p class="card-tag">Machine Learning</p>
+            <h3>SMS Spam Detector</h3>
+            <p>Reproducible spam classifier served as an API, trained on the UCI SMS Spam Collection.</p>
+            <ul>
+              <li>TF-IDF + calibrated linear SVM chosen by cross-validation: 97.97% accuracy, 0.92 spam F1 on held-out data.</li>
+              <li>FastAPI prediction service, Docker image, pytest and CI.</li>
+            </ul>
+            <div class="chips"><span>scikit-learn</span><span>FastAPI</span><span>Docker</span></div>
+            <p class="card-links"><a href="https://github.com/naveenvashist27/Machine-Learning-Projects" target="_blank" rel="noopener">Code ↗</a></p>
+          </article>
+
+          <article class="card reveal">
+            <p class="card-tag">Backend · Java</p>
+            <h3>Library Management API</h3>
+            <p>Production-style REST API for books and authors on Spring Boot 3.</p>
+            <ul>
+              <li>JPA with PostgreSQL, validated DTOs, global error handling, pagination and search, OpenAPI docs.</li>
+              <li>Role-based HTTP Basic security; 56 tests with 93% line coverage, Docker Compose and CI.</li>
+            </ul>
+            <div class="chips"><span>Java 17</span><span>Spring Boot</span><span>PostgreSQL</span></div>
+            <p class="card-links"><a href="https://github.com/naveenvashist27/book-management-rest-api" target="_blank" rel="noopener">Code ↗</a></p>
+          </article>
+
+          <article class="card reveal">
+            <p class="card-tag">Java · CLI</p>
+            <h3>Train Booking System</h3>
+            <p>IRCTC-style booking app: sign-up, train search, seat booking and cancellation.</p>
+            <ul>
+              <li>BCrypt-only password storage, double-booking prevention and atomic file persistence.</li>
+              <li>27 JUnit 5 tests and CI; ships as a runnable jar.</li>
+            </ul>
+            <div class="chips"><span>Java 17</span><span>Maven</span><span>JUnit 5</span></div>
+            <p class="card-links"><a href="https://github.com/naveenvashist27/IRCTC-Train-Booking-System" target="_blank" rel="noopener">Code ↗</a></p>
+          </article>
+        </div>
+
         <div class="reveal more">
           <h3>Earlier projects</h3>
+          <a class="mini" href="https://github.com/naveenvashist27/Pandas-numpy" target="_blank" rel="noopener">
+            <strong>Used-Car Sales Analysis</strong>
+            <span>Exploratory data analysis with Pandas, NumPy and Matplotlib: cleaning, feature engineering and price insights.</span>
+            <em>View on GitHub →</em>
+          </a>
           <a class="mini" href="https://github.com/naveenvashist27/Amazon_Clone" target="_blank" rel="noopener">
             <strong>Amazon Clone</strong>
             <span>Responsive e-commerce front end in HTML &amp; CSS: navbar, hero, product grid, banners, footer.</span>
             <em>View on GitHub →</em>
-          </a>
-          <a class="mini" href="https://github.com/naveenvashist27" target="_blank" rel="noopener">
-            <strong>More on GitHub</strong>
-            <span>Python, ML and web experiments from college and internships.</span>
-            <em>github.com/naveenvashist27 →</em>
           </a>
         </div>
       </div>
