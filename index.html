@@ -1,26 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Naveen Vashist — AI/ML Engineer | LLM Agents &amp; MCP</title>
   <meta name="description" content="Naveen Vashist is an AI/ML Engineer in Indore, India, building LLM-powered agents, MCP connectors and secure OAuth 2.0 integrations in Python and TypeScript.">
   <meta name="author" content="Naveen Vashist">
-  <meta name="theme-color" content="#0b0d12">
+  <meta name="theme-color" content="#07090d">
   <link rel="canonical" href="https://naveenvashist27.github.io/portfolio/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/naveen.webp" type="image/webp">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Naveen Vashist — AI/ML Engineer">
   <meta property="og:description" content="LLM agents, MCP connectors and secure OAuth 2.0 integrations. 3 production AI platforms shipped.">
   <meta property="og:url" content="https://naveenvashist27.github.io/portfolio/">
   <meta property="og:image" content="https://naveenvashist27.github.io/portfolio/assets/naveen.webp">
+  <meta property="og:image:alt" content="Portrait of Naveen Vashist">
   <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Naveen Vashist — AI/ML Engineer">
+  <meta name="twitter:description" content="LLM agents, MCP connectors and secure OAuth 2.0 integrations.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.className = 'js';</script>
 
   <script type="application/ld+json">
   {
@@ -43,17 +48,28 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
+  <div class="loader" id="loader" aria-hidden="true">
+    <span class="loader-mark">naveen<span>.</span>vashist</span>
+    <i class="loader-bar"></i>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
   <header class="nav" id="nav">
     <a href="#home" class="brand" aria-label="Naveen Vashist, home">naveen<span>.</span>vashist</a>
     <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="links">
       <span></span><span></span>
     </button>
-    <nav class="links" id="links">
+    <nav class="links" id="links" aria-label="Primary">
+      <a href="#home">Home</a>
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
       <a href="#education">Education</a>
+      <span class="ind" id="navInd" aria-hidden="true"></span>
+      <a href="Naveen_Vashist_Resume.pdf" class="resume" download>Résumé</a>
       <a href="#contact" class="cta">Contact</a>
     </nav>
   </header>
@@ -61,28 +77,43 @@
   <main id="main">
     <!-- HERO -->
     <section class="hero" id="home">
-      <div class="glow" aria-hidden="true"></div>
+      <canvas class="net" id="net" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
       <div class="wrap hero-grid">
-        <div class="hero-copy reveal">
-          <p class="eyebrow"><span class="dot"></span> Open to AI/ML engineering roles &amp; collaborations</p>
-          <h1>Hi, I'm <span class="grad">Naveen Vashist</span>.<br>I build LLM agents that <span class="grad">act safely</span>.</h1>
-          <p class="lead">AI/ML Engineer at BizfyLabs shipping LLM-powered features, MCP connectors and OAuth&nbsp;2.0 integrations across 3 production platforms, in Python and TypeScript.</p>
-          <div class="btns">
-            <a class="btn primary" href="#projects">View my work</a>
-            <a class="btn" href="Naveen_Vashist_Resume.pdf" download>Download résumé</a>
+        <div class="hero-copy">
+          <p class="status in-up" style="--d:.1s"><span class="dot"></span> Open to AI/ML engineering roles &amp; collaborations</p>
+          <h1>
+            <span class="ln"><span style="--d:.15s">Hi, I'm</span></span>
+            <span class="ln"><span class="grad" style="--d:.25s">Naveen Vashist.</span></span>
+          </h1>
+          <p class="tagline in-up" style="--d:.45s">Building intelligent systems that think, call tools and <em>act safely</em>.</p>
+          <p class="roles mono in-up" style="--d:.55s" aria-label="AI/ML Engineer, LLM agent builder, MCP connector developer"><span class="prompt">$</span> <span id="role">AI/ML Engineer</span><span class="caret"></span></p>
+          <p class="lead in-up" style="--d:.65s">AI/ML Engineer at BizfyLabs shipping LLM-powered features, MCP connectors and OAuth&nbsp;2.0 integrations across 3 production platforms, in Python and TypeScript.</p>
+          <div class="btns in-up" style="--d:.75s">
+            <a class="btn primary magnetic" href="#projects">View projects <span aria-hidden="true">→</span></a>
+            <a class="btn magnetic" href="Naveen_Vashist_Resume.pdf" download>Download résumé</a>
           </div>
-          <ul class="social" aria-label="Social links">
-            <li><a href="https://github.com/naveenvashist27" target="_blank" rel="noopener">GitHub</a></li>
-            <li><a href="https://www.linkedin.com/in/naveen-vashist-a9a150278" target="_blank" rel="noopener">LinkedIn</a></li>
+          <ul class="social in-up" style="--d:.85s" aria-label="Social links">
+            <li><a href="https://github.com/naveenvashist27" target="_blank" rel="noopener">GitHub ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/naveen-vashist-a9a150278" target="_blank" rel="noopener">LinkedIn ↗</a></li>
             <li><a href="mailto:naveenvashist2004@gmail.com">Email</a></li>
           </ul>
         </div>
 
-        <div class="hero-side reveal">
-          <div class="portrait">
-            <img src="assets/naveen.webp" alt="Portrait of Naveen Vashist" width="320" height="320">
+        <div class="stage in-up" style="--d:.5s" id="stage">
+          <div class="orbit o1" aria-hidden="true">
+            <b style="--a:20deg"><i>LLM</i></b>
+            <b style="--a:200deg"><i>Agents</i></b>
           </div>
-          <pre class="code" aria-hidden="true"><code><span class="c">// agent → MCP tool call</span>
+          <div class="orbit o2" aria-hidden="true">
+            <b style="--a:110deg"><i>MCP</i></b>
+            <b style="--a:290deg"><i>OAuth 2.0</i></b>
+          </div>
+          <div class="portrait" data-depth="10">
+            <img src="assets/naveen.webp" alt="Portrait of Naveen Vashist" width="640" height="640" fetchpriority="high">
+          </div>
+          <pre class="code" aria-hidden="true" data-depth="-14"><code><span class="c">// agent → MCP tool call</span>
 <span class="k">await</span> agent.<span class="f">callTool</span>({
   name: <span class="s">"gmail.sendDraft"</span>,
   auth: <span class="s">"oauth2"</span>,
@@ -91,26 +122,70 @@
         </div>
       </div>
 
-      <div class="wrap stats reveal">
+      <div class="wrap stats in-up" style="--d:1s">
         <div><b data-count="9" data-suffix=" mo">9 mo</b><span>full-time industry experience</span></div>
         <div><b data-count="3">3</b><span>production AI platforms shipped</span></div>
         <div><b data-count="3" data-suffix=" mo">3 mo</b><span>from intern to full-time</span></div>
         <div><b>8.78</b><span>CGPA, B.Tech + M.Tech (IT)</span></div>
       </div>
+
+      <a class="scroll-cue" href="#about" aria-label="Scroll to About"><span>scroll</span><i></i></a>
     </section>
 
     <!-- ABOUT -->
     <section class="section" id="about">
-      <div class="wrap two">
-        <div class="reveal">
-          <p class="kicker">About</p>
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="kicker"><span>01</span> About</p>
           <h2>Making LLMs useful <em>and</em> trustworthy</h2>
+        </header>
+
+        <div class="about-grid">
+          <div class="prose reveal">
+            <p class="pull">I care about the unglamorous parts that make AI features shippable.</p>
+            <p>I'm an AI/ML engineer who specialises in <strong>AI agent workflows</strong>, <strong>Model Context Protocol (MCP) connectors</strong>, <strong>LLM tool calling</strong> and <strong>secure OAuth&nbsp;2.0 integrations</strong>, backed by well-tested TypeScript and Python backends.</p>
+            <p>I joined Bizfy Solutions as an intern in March 2026 and was promoted to a full-time engineer within three months. Today I work with BizfyLabs, a Dubai-headquartered AI product team, from Indore.</p>
+            <p>Alongside work, I'm pursuing an integrated B.Tech + M.Tech in Information Technology at IIPS, DAVV.</p>
+          </div>
+
+          <div class="reveal" style="--d:.1s">
+            <h3 class="mini-title mono">How I approach problems</h3>
+            <ul class="principles">
+              <li><b>Authorize on the server.</b> Every new endpoint enforces permissions and validates input (Zod) before anything runs.</li>
+              <li><b>Limit the blast radius.</b> API-key auth and per-key rate limits around every tool an AI can reach.</li>
+              <li><b>Keep humans in control.</b> No AI action changes user data without explicit approval.</li>
+              <li><b>Leave a trail.</b> Audit trails and E2E tests so behaviour is explainable and regressions get caught.</li>
+            </ul>
+          </div>
         </div>
-        <div class="reveal prose">
-          <p>I'm an AI/ML engineer who specialises in <strong>AI agent workflows</strong>, <strong>Model Context Protocol (MCP) connectors</strong>, <strong>LLM tool calling</strong> and <strong>secure OAuth&nbsp;2.0 integrations</strong>, backed by well-tested TypeScript and Python backends.</p>
-          <p>I joined Bizfy Solutions as an intern in March 2026 and was promoted to a full-time engineer within three months. Today I work with BizfyLabs, a Dubai-headquartered AI product team, from Indore.</p>
-          <p>I care about the unglamorous parts that make AI features shippable: server-side authorization, input validation, rate limits, audit trails, and making sure no AI action changes user data without explicit approval.</p>
-          <p>Alongside work, I'm pursuing an integrated B.Tech + M.Tech in Information Technology at IIPS, DAVV.</p>
+
+        <ol class="journey reveal" aria-label="Journey">
+          <li><time>2023</time><span>Starts integrated B.Tech + M.Tech (IT) at IIPS, DAVV</span></li>
+          <li><time>Mar 2026</time><span>Joins Bizfy Solutions as an AI/ML &amp; software intern</span></li>
+          <li><time>+3 months</time><span>Promoted to full-time engineer</span></li>
+          <li><time>Aug 2026</time><span>AI/ML Engineer at BizfyLabs</span></li>
+          <li class="future"><time>2028</time><span>Degree completion (expected)</span></li>
+        </ol>
+
+        <!-- SIGNATURE VISUALISATION -->
+        <div class="lab reveal" id="lab">
+          <div class="lab-top">
+            <div>
+              <p class="kicker"><span>◆</span> Interactive · how it works</p>
+              <h3 class="lab-title">Follow an AI action from request to result</h3>
+            </div>
+            <div class="lab-ctl">
+              <div class="seg" role="tablist" aria-label="Choose a pipeline">
+                <button role="tab" type="button" aria-selected="true" data-flow="agent">Agent action</button>
+                <button role="tab" type="button" aria-selected="false" data-flow="doc">Document workflow</button>
+              </div>
+              <button class="play" id="labPlay" type="button" aria-pressed="true" aria-label="Pause animation">❚❚</button>
+            </div>
+          </div>
+          <div class="flow" id="flow" role="group" aria-label="Pipeline steps. Hover for the purpose, click for details."></div>
+          <div class="readout" id="labReadout" aria-live="polite"></div>
+          <p class="lab-note mono" id="labNote"></p>
+          <noscript><p class="lab-note">Enable JavaScript to explore this interactive pipeline: request → LLM → MCP tool call → authorization → human approval → execution and audit.</p></noscript>
         </div>
       </div>
     </section>
@@ -118,24 +193,25 @@
     <!-- EXPERIENCE -->
     <section class="section alt" id="experience">
       <div class="wrap">
-        <div class="reveal">
-          <p class="kicker">Experience</p>
+        <header class="sec-head reveal">
+          <p class="kicker"><span>02</span> Experience</p>
           <h2>Where I've worked</h2>
-        </div>
+        </header>
 
-        <ol class="timeline">
+        <ol class="timeline" id="timeline">
           <li class="reveal">
             <div class="when">Aug 2026 – Present<small>Indore · HQ Dubai, UAE</small></div>
             <div class="what">
               <h3>AI/ML Engineer <span class="muted">· BizfyLabs LLC</span></h3>
               <span class="tag">Full-time</span>
               <ul>
+                <li><strong>Architected and shipped an MCP connector</strong> that lets AI assistants call SEO/AEO platform tools securely, with API-key authentication and per-key rate limiting.</li>
+                <li><strong>Extended an AI agent workspace</strong> connecting conversational AI to Google Workspace and Microsoft 365 via MCP connectors secured with OAuth&nbsp;2.0.</li>
                 <li>Engineer LLM-powered product features in Python and TypeScript that combine LLMs, external APIs and MCP-based tool calling.</li>
-                <li>Architected and shipped an MCP connector that lets AI assistants call SEO/AEO platform tools securely, with API-key authentication and per-key rate limiting.</li>
-                <li>Extended an AI agent workspace connecting conversational AI to Google Workspace and Microsoft 365 via MCP connectors secured with OAuth&nbsp;2.0.</li>
                 <li>Strengthened release quality with Vitest unit tests and Playwright E2E suites, resolving state-transition bugs across API, database and UI layers.</li>
                 <li>Work in a peer-reviewed monorepo, enforcing server-side authorization and Zod input validation on every new endpoint.</li>
               </ul>
+              <div class="chips"><span>Python</span><span>TypeScript</span><span>MCP</span><span>OAuth 2.0</span><span>Zod</span><span>Vitest</span><span>Playwright</span></div>
             </div>
           </li>
 
@@ -145,11 +221,12 @@
               <h3>AI/ML &amp; Software Engineer <span class="muted">· Bizfy Solutions LLP</span></h3>
               <span class="tag">Intern → Full-time in 3 months</span>
               <ul>
-                <li>Delivered production AI features across 3 platforms: an SEO/AEO marketing suite, an AI document management system and an AI agent workspace.</li>
-                <li>Designed a multi-step document workflow engine with approval, rejection and request-changes paths and a complete audit trail.</li>
+                <li><strong>Delivered production AI features across 3 platforms:</strong> an SEO/AEO marketing suite, an AI document management system and an AI agent workspace.</li>
+                <li><strong>Designed a multi-step document workflow engine</strong> with approval, rejection and request-changes paths and a complete audit trail.</li>
                 <li>Secured agent actions with human-in-the-loop confirmation, so no AI action modifies user data without explicit approval.</li>
                 <li>Developed REST and tRPC backend services linking AI components to PostgreSQL, and prototyped new AI features alongside senior engineers.</li>
               </ul>
+              <div class="chips"><span>REST</span><span>tRPC</span><span>PostgreSQL</span><span>Human-in-the-loop</span></div>
             </div>
           </li>
 
@@ -173,126 +250,189 @@
     <!-- PROJECTS -->
     <section class="section" id="projects">
       <div class="wrap">
-        <div class="reveal">
-          <p class="kicker">Projects</p>
+        <header class="sec-head reveal">
+          <p class="kicker"><span>03</span> Projects</p>
           <h2>Selected work</h2>
-          <p class="sub-lead">Production platforms built with the Bizfy team. Source is private; I'm happy to walk through architecture in an interview.</p>
+          <p class="sub-lead">Production platforms built with the Bizfy team. Source is private; I'm happy to walk through the architecture in an interview. Select a project to see how it fits together.</p>
+        </header>
+
+        <div class="showcase reveal">
+          <div class="ptabs" role="tablist" aria-label="Production projects" aria-orientation="vertical">
+            <button role="tab" type="button" id="tab-agentlab" aria-controls="pp-agentlab" aria-selected="true"><span class="num">01</span><span class="ttl">Ask G1 / AgentLab</span><span class="cat">AI Agent Platform</span></button>
+            <button role="tab" type="button" id="tab-docxintel" aria-controls="pp-docxintel" aria-selected="false" tabindex="-1"><span class="num">02</span><span class="ttl">DocXIntel</span><span class="cat">Workflow Automation</span></button>
+            <button role="tab" type="button" id="tab-lwm" aria-controls="pp-lwm" aria-selected="false" tabindex="-1"><span class="num">03</span><span class="ttl">LetWeMarket</span><span class="cat">SEO / AEO Platform</span></button>
+          </div>
+
+          <div class="ppanels">
+            <article class="pp" id="pp-agentlab" role="tabpanel" aria-labelledby="tab-agentlab" data-name="Ask G1 / AgentLab" data-tech="typescript nextjs postgresql mcp oauth">
+              <ol class="arch" aria-label="Architecture: user, LLM agent, MCP tool call, OAuth and permission checks, Google Workspace and Microsoft 365">
+                <li><b>User</b><small>natural-language request</small></li>
+                <li><b>LLM agent</b><small>plans &amp; picks a tool</small></li>
+                <li><b>MCP tool call</b><small>server-side</small></li>
+                <li><b>OAuth 2.0 + permissions</b><small>scoped, permission-aware</small></li>
+                <li class="end"><b>Google Workspace · Microsoft 365</b><small>email, docs, sheets, calendars, files</small></li>
+              </ol>
+              <h3>Ask G1 / AgentLab</h3>
+              <p>A conversational AI agent connected to 5 Google Workspace and Microsoft 365 services (email, docs, sheets, calendars, cloud files) through server-side MCP tool calls.</p>
+              <ul>
+                <li>OAuth&nbsp;2.0 token handling and permission-aware tool execution, with resilient handling of failed or expired tool calls.</li>
+                <li>Human-in-the-loop approvals and run controls, including a Stop action, so users stay in control of running agents.</li>
+              </ul>
+              <div class="chips"><span>TypeScript</span><span>Next.js</span><span>PostgreSQL</span><span>MCP</span><span>OAuth 2.0</span></div>
+              <p class="private mono">⚿ Private source · architecture walkthrough on request</p>
+            </article>
+
+            <article class="pp" id="pp-docxintel" role="tabpanel" aria-labelledby="tab-docxintel" data-name="DocXIntel" data-tech="typescript nextjs prisma trpc zod playwright" hidden>
+              <ol class="arch" aria-label="Architecture: document, AI analysis, workflow engine, review decision, audit trail">
+                <li><b>Document</b><small>uploaded</small></li>
+                <li><b>AI analysis</b><small>document understanding</small></li>
+                <li><b>Workflow engine</b><small>state machine · executors · routing</small></li>
+                <li><b>Review</b><small>approve · reject · request changes</small></li>
+                <li class="end"><b>Audit trail</b><small>events &amp; agent-facing API</small></li>
+              </ol>
+              <h3>DocXIntel</h3>
+              <p>AI document management with a multi-step review and approval workflow engine for AI-analysed documents.</p>
+              <ul>
+                <li>State machine, executors and routing; full run lifecycle (start, advance, retry, cancel) with start and publish guards and server-side permission checks.</li>
+                <li>Reusable templates, event publishing, audit trail and an agent-facing API so AI agents can drive document workflows.</li>
+                <li>Unit tests plus Playwright E2E for approval, rejection, cancellation and recovery.</li>
+              </ul>
+              <div class="chips"><span>TypeScript</span><span>Next.js</span><span>Prisma</span><span>tRPC</span><span>Zod</span><span>Playwright</span></div>
+              <p class="private mono">⚿ Private source · architecture walkthrough on request</p>
+            </article>
+
+            <article class="pp" id="pp-lwm" role="tabpanel" aria-labelledby="tab-lwm" data-name="LetWeMarket" data-tech="nextjs react drizzle mcp docker" hidden>
+              <ol class="arch" aria-label="Architecture: AI assistant, MCP server, API key and rate limit, SEO and AEO tools">
+                <li><b>AI assistant</b><small>any MCP client</small></li>
+                <li><b>MCP server</b><small>HTTP handler</small></li>
+                <li><b>API key + rate limit</b><small>per-key, managed in UI</small></li>
+                <li class="end"><b>SEO / AEO tools</b><small>rank tracking · email suggestions · blog images · WordPress bridge</small></li>
+              </ol>
+              <h3>LetWeMarket</h3>
+              <p>AI-powered SEO and answer-engine optimisation platform with an MCP server that exposes its tools to AI assistants.</p>
+              <ul>
+                <li>MCP server with HTTP handler, API-key management UI and per-key rate limits, validated by smoke and end-to-end scripts.</li>
+                <li>AI-written email suggestions over SMTP, AI-generated blog featured images, Serper-based rank tracking and a WordPress bridge.</li>
+                <li>Added a CI type-check gate and unit tests; helped split the codebase into frontend and backend layers.</li>
+              </ul>
+              <div class="chips"><span>Next.js</span><span>React</span><span>Drizzle ORM</span><span>MCP</span><span>Docker</span></div>
+              <p class="private mono">⚿ Private source · architecture walkthrough on request</p>
+            </article>
+          </div>
         </div>
 
-        <div class="cards">
-          <article class="card reveal">
-            <p class="card-tag">AI Agent Platform</p>
-            <h3>Ask G1 / AgentLab</h3>
-            <p>A conversational AI agent connected to 5 Google Workspace and Microsoft 365 services (email, docs, sheets, calendars, cloud files) through server-side MCP tool calls.</p>
-            <ul>
-              <li>OAuth&nbsp;2.0 token handling and permission-aware tool execution, with resilient handling of failed or expired tool calls.</li>
-              <li>Human-in-the-loop approvals and run controls, including a Stop action, so users stay in control of running agents.</li>
-            </ul>
-            <div class="chips"><span>TypeScript</span><span>Next.js</span><span>PostgreSQL</span><span>MCP</span><span>OAuth 2.0</span></div>
-          </article>
-
-          <article class="card reveal">
-            <p class="card-tag">Workflow Automation</p>
-            <h3>DocXIntel</h3>
-            <p>AI document management with a multi-step review and approval workflow engine for AI-analysed documents.</p>
-            <ul>
-              <li>State machine, executors and routing; full run lifecycle (start, advance, retry, cancel) with start and publish guards and server-side permission checks.</li>
-              <li>Reusable templates, event publishing, audit trail and an agent-facing API so AI agents can drive document workflows.</li>
-              <li>Unit tests plus Playwright E2E for approval, rejection, cancellation and recovery.</li>
-            </ul>
-            <div class="chips"><span>TypeScript</span><span>Next.js</span><span>Prisma</span><span>tRPC</span><span>Zod</span><span>Playwright</span></div>
-          </article>
-
-          <article class="card reveal">
-            <p class="card-tag">SEO / AEO Platform</p>
-            <h3>LetWeMarket</h3>
-            <p>AI-powered SEO and answer-engine optimisation platform with an MCP server that exposes its tools to AI assistants.</p>
-            <ul>
-              <li>MCP server with HTTP handler, API-key management UI and per-key rate limits, validated by smoke and end-to-end scripts.</li>
-              <li>AI-written email suggestions over SMTP, AI-generated blog featured images, Serper-based rank tracking and a WordPress bridge.</li>
-              <li>Added a CI type-check gate and unit tests; helped split the codebase into frontend and backend layers.</li>
-            </ul>
-            <div class="chips"><span>Next.js</span><span>React</span><span>Drizzle ORM</span><span>MCP</span><span>Docker</span></div>
-          </article>
+        <div class="oss-head reveal">
+          <div>
+            <p class="kicker"><span>◆</span> Open source</p>
+            <h3>My own projects</h3>
+          </div>
+          <p class="sub-lead">Public source, tests and CI. Live demos wherever one exists.</p>
         </div>
 
-        <div class="reveal oss-head">
-          <h3>Open-source projects</h3>
-          <p class="sub-lead">My own projects, with public source, tests and CI.</p>
-        </div>
-
-        <div class="cards">
-          <article class="card reveal">
-            <p class="card-tag">Full-Stack · Live</p>
-            <h3>IIPS Placement Portal</h3>
-            <p>Campus placement platform for students, placement-cell members and the TPO, in production for my institute.</p>
-            <ul>
-              <li>Role-based access with Google sign-in, staff approval and a signed campus geofence pass.</li>
-              <li>Resume PDF parsing with skill extraction, fuzzy duplicate detection for interview questions, analytics and an audit log.</li>
-              <li>83 backend tests on Postgres, Alembic migrations, Docker Compose and GitHub Actions CI.</li>
-            </ul>
-            <div class="chips"><span>FastAPI</span><span>PostgreSQL</span><span>React 19</span><span>Docker</span></div>
-            <p class="card-links"><a href="https://iips-placement-portal.vercel.app" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/naveenvashist27/placement-portal" target="_blank" rel="noopener">Code ↗</a></p>
+        <div class="bento">
+          <article class="oss oss-spam reveal" data-name="SMS Spam Detector" data-tech="python sklearn fastapi docker streamlit tfidf">
+            <div class="oss-viz">
+              <div class="metric"><b>97.97<small>%</small></b><span>accuracy · 0.92 spam F1 on held-out data</span></div>
+              <div class="msgs" aria-hidden="true">
+                <p class="m spam"><i>SPAM</i> WINNER!! Claim your free prize now…</p>
+                <p class="m ham"><i>HAM</i> Running late, see you at 7?</p>
+              </div>
+            </div>
+            <div class="oss-body">
+              <p class="card-tag">Machine Learning · <span class="live">● Live demo</span></p>
+              <h3>SMS Spam Detector</h3>
+              <p>Reproducible spam classifier served as an API and a web app, trained on the UCI SMS Spam Collection.</p>
+              <ul>
+                <li>TF-IDF + calibrated linear SVM chosen by cross-validation.</li>
+                <li>FastAPI prediction service, Streamlit app, Docker image, pytest and CI.</li>
+              </ul>
+              <div class="chips"><span>scikit-learn</span><span>FastAPI</span><span>Streamlit</span><span>Docker</span></div>
+              <p class="card-links">
+                <a class="pill live-link" href="https://spam-sms-detector-naveen.streamlit.app/" target="_blank" rel="noopener">Live demo ↗</a>
+                <a href="https://github.com/naveenvashist27/Machine-Learning-Projects/tree/main/Spam_Detection" target="_blank" rel="noopener">Code ↗</a>
+              </p>
+            </div>
           </article>
 
-          <article class="card reveal">
-            <p class="card-tag">Sales Intelligence</p>
-            <h3>Lead Intelligence Engine</h3>
-            <p>Finds and ranks business leads with an explainable score, so sales teams know who to call first and why.</p>
-            <ul>
-              <li>Five-factor scoring (business fit, service relevance, digital presence, location, data completeness) with versioned weights.</li>
-              <li>Lead pipeline, CSV import, filters and stats behind a JWT-protected API; 33 tests.</li>
-            </ul>
-            <div class="chips"><span>FastAPI</span><span>Next.js</span><span>PostgreSQL</span><span>Alembic</span></div>
-            <p class="card-links"><a href="https://github.com/naveenvashist27/Lead-Intelligence" target="_blank" rel="noopener">Code ↗</a></p>
+          <article class="oss oss-portal reveal" data-name="IIPS Placement Portal" data-tech="fastapi postgresql react docker python">
+            <div class="oss-viz">
+              <div class="metric"><b>83</b><span>backend tests on Postgres · in production at IIPS</span></div>
+            </div>
+            <div class="oss-body">
+              <p class="card-tag">Full-Stack · <span class="live">● Live</span></p>
+              <h3>IIPS Placement Portal</h3>
+              <p>Campus placement platform for students, placement-cell members and the TPO, in production for my institute.</p>
+              <ul>
+                <li>Role-based access with Google sign-in, staff approval and a signed campus geofence pass.</li>
+                <li>Resume PDF parsing with skill extraction, fuzzy duplicate detection for interview questions, analytics and an audit log.</li>
+                <li>Alembic migrations, Docker Compose and GitHub Actions CI.</li>
+              </ul>
+              <div class="chips"><span>FastAPI</span><span>PostgreSQL</span><span>React 19</span><span>Docker</span></div>
+              <p class="card-links">
+                <a class="pill live-link" href="https://iips-placement-portal.vercel.app" target="_blank" rel="noopener">Live ↗</a>
+                <a href="https://github.com/naveenvashist27/placement-portal" target="_blank" rel="noopener">Code ↗</a>
+              </p>
+            </div>
           </article>
 
-          <article class="card reveal">
-            <p class="card-tag">NLP · Hiring</p>
-            <h3>Resume Analyser</h3>
-            <p>Scores and ranks resumes against a job description, and explains every score.</p>
-            <ul>
-              <li>Skill coverage plus TF-IDF similarity, alias-aware matching and a keyword-stuffing guard.</li>
-              <li>PDF/DOCX upload, batch ranking API, CLI and Streamlit UI; 27 tests, Docker and CI.</li>
-            </ul>
-            <div class="chips"><span>Python</span><span>scikit-learn</span><span>FastAPI</span><span>Streamlit</span></div>
-            <p class="card-links"><a href="https://github.com/naveenvashist27/Resume-analyser" target="_blank" rel="noopener">Code ↗</a></p>
+          <article class="oss reveal" data-name="Lead Intelligence Engine" data-tech="fastapi nextjs postgresql python">
+            <div class="oss-viz"><div class="metric"><b>5</b><span>factor explainable score · 33 tests</span></div></div>
+            <div class="oss-body">
+              <p class="card-tag">Sales Intelligence</p>
+              <h3>Lead Intelligence Engine</h3>
+              <p>Finds and ranks business leads with an explainable score, so sales teams know who to call first and why.</p>
+              <ul>
+                <li>Five-factor scoring (business fit, service relevance, digital presence, location, data completeness) with versioned weights.</li>
+                <li>Lead pipeline, CSV import, filters and stats behind a JWT-protected API.</li>
+              </ul>
+              <div class="chips"><span>FastAPI</span><span>Next.js</span><span>PostgreSQL</span><span>Alembic</span></div>
+              <p class="card-links"><a href="https://github.com/naveenvashist27/Lead-Intelligence" target="_blank" rel="noopener">Code ↗</a></p>
+            </div>
           </article>
 
-          <article class="card reveal">
-            <p class="card-tag">Machine Learning</p>
-            <h3>SMS Spam Detector</h3>
-            <p>Reproducible spam classifier served as an API, trained on the UCI SMS Spam Collection.</p>
-            <ul>
-              <li>TF-IDF + calibrated linear SVM chosen by cross-validation: 97.97% accuracy, 0.92 spam F1 on held-out data.</li>
-              <li>FastAPI prediction service, Docker image, pytest and CI.</li>
-            </ul>
-            <div class="chips"><span>scikit-learn</span><span>FastAPI</span><span>Docker</span></div>
-            <p class="card-links"><a href="https://github.com/naveenvashist27/Machine-Learning-Projects" target="_blank" rel="noopener">Code ↗</a></p>
+          <article class="oss reveal" data-name="Resume Analyser" data-tech="python sklearn fastapi streamlit tfidf docker">
+            <div class="oss-viz"><div class="metric"><b>27</b><span>tests · Docker &amp; CI</span></div></div>
+            <div class="oss-body">
+              <p class="card-tag">NLP · Hiring</p>
+              <h3>Resume Analyser</h3>
+              <p>Scores and ranks resumes against a job description, and explains every score.</p>
+              <ul>
+                <li>Skill coverage plus TF-IDF similarity, alias-aware matching and a keyword-stuffing guard.</li>
+                <li>PDF/DOCX upload, batch ranking API, CLI and Streamlit UI.</li>
+              </ul>
+              <div class="chips"><span>Python</span><span>scikit-learn</span><span>FastAPI</span><span>Streamlit</span></div>
+              <p class="card-links"><a href="https://github.com/naveenvashist27/Resume-analyser" target="_blank" rel="noopener">Code ↗</a></p>
+            </div>
           </article>
 
-          <article class="card reveal">
-            <p class="card-tag">Backend · Java</p>
-            <h3>Library Management API</h3>
-            <p>Production-style REST API for books and authors on Spring Boot 3.</p>
-            <ul>
-              <li>JPA with PostgreSQL, validated DTOs, global error handling, pagination and search, OpenAPI docs.</li>
-              <li>Role-based HTTP Basic security; 56 tests with 93% line coverage, Docker Compose and CI.</li>
-            </ul>
-            <div class="chips"><span>Java 17</span><span>Spring Boot</span><span>PostgreSQL</span></div>
-            <p class="card-links"><a href="https://github.com/naveenvashist27/book-management-rest-api" target="_blank" rel="noopener">Code ↗</a></p>
+          <article class="oss reveal" data-name="Library Management API" data-tech="java springboot postgresql docker">
+            <div class="oss-viz"><div class="metric"><b>93<small>%</small></b><span>line coverage · 56 tests</span></div></div>
+            <div class="oss-body">
+              <p class="card-tag">Backend · Java</p>
+              <h3>Library Management API</h3>
+              <p>Production-style REST API for books and authors on Spring Boot 3.</p>
+              <ul>
+                <li>JPA with PostgreSQL, validated DTOs, global error handling, pagination and search, OpenAPI docs.</li>
+                <li>Role-based HTTP Basic security, Docker Compose and CI.</li>
+              </ul>
+              <div class="chips"><span>Java 17</span><span>Spring Boot</span><span>PostgreSQL</span></div>
+              <p class="card-links"><a href="https://github.com/naveenvashist27/book-management-rest-api" target="_blank" rel="noopener">Code ↗</a></p>
+            </div>
           </article>
 
-          <article class="card reveal">
-            <p class="card-tag">Java · CLI</p>
-            <h3>Train Booking System</h3>
-            <p>IRCTC-style booking app: sign-up, train search, seat booking and cancellation.</p>
-            <ul>
-              <li>BCrypt-only password storage, double-booking prevention and atomic file persistence.</li>
-              <li>27 JUnit 5 tests and CI; ships as a runnable jar.</li>
-            </ul>
-            <div class="chips"><span>Java 17</span><span>Maven</span><span>JUnit 5</span></div>
-            <p class="card-links"><a href="https://github.com/naveenvashist27/IRCTC-Train-Booking-System" target="_blank" rel="noopener">Code ↗</a></p>
+          <article class="oss reveal" data-name="Train Booking System" data-tech="java">
+            <div class="oss-viz"><div class="metric"><b>27</b><span>JUnit 5 tests · runnable jar</span></div></div>
+            <div class="oss-body">
+              <p class="card-tag">Java · CLI</p>
+              <h3>Train Booking System</h3>
+              <p>IRCTC-style booking app: sign-up, train search, seat booking and cancellation.</p>
+              <ul>
+                <li>BCrypt-only password storage, double-booking prevention and atomic file persistence.</li>
+                <li>Ships as a runnable jar with CI.</li>
+              </ul>
+              <div class="chips"><span>Java 17</span><span>Maven</span><span>JUnit 5</span></div>
+              <p class="card-links"><a href="https://github.com/naveenvashist27/IRCTC-Train-Booking-System" target="_blank" rel="noopener">Code ↗</a></p>
+            </div>
           </article>
         </div>
 
@@ -309,25 +449,117 @@
             <em>View on GitHub →</em>
           </a>
         </div>
+
+        <p class="all-gh reveal"><a class="btn magnetic" href="https://github.com/naveenvashist27?tab=repositories" target="_blank" rel="noopener">Browse every repository on GitHub ↗</a></p>
       </div>
     </section>
 
     <!-- SKILLS -->
     <section class="section alt" id="skills">
       <div class="wrap">
-        <div class="reveal">
-          <p class="kicker">Skills</p>
-          <h2>Toolbox</h2>
-        </div>
-        <div class="skills reveal">
-          <div><h3>Generative AI</h3><p class="chips"><span>LLMs (Gemini, Groq)</span><span>AI Agents</span><span>Model Context Protocol</span><span>Tool / Function Calling</span><span>Prompt Engineering</span><span>Human-in-the-Loop</span></p></div>
-          <div><h3>Languages</h3><p class="chips"><span>Python</span><span>TypeScript</span><span>JavaScript</span><span>SQL</span><span>Java</span><span>C++</span></p></div>
-          <div><h3>Backend &amp; Data</h3><p class="chips"><span>REST</span><span>tRPC</span><span>Flask</span><span>Zod</span><span>PostgreSQL</span><span>MySQL</span><span>SQLite</span><span>Prisma</span><span>Drizzle ORM</span><span>Docker</span></p></div>
-          <div><h3>Frameworks</h3><p class="chips"><span>Next.js</span><span>React</span><span>Streamlit</span><span>Spring Boot</span></p></div>
-          <div><h3>Security &amp; Integrations</h3><p class="chips"><span>OAuth 2.0</span><span>API-Key Auth</span><span>Rate Limiting</span><span>Permission-Aware Tools</span></p></div>
-          <div><h3>Testing &amp; DevOps</h3><p class="chips"><span>Vitest</span><span>Playwright E2E</span><span>CI Pipelines</span><span>Git &amp; GitHub</span><span>Postman</span></p></div>
-          <div><h3>ML &amp; Data Science</h3><p class="chips"><span>Scikit-learn</span><span>Pandas</span><span>NumPy</span><span>NLTK</span><span>Matplotlib</span><span>TF-IDF</span><span>Model Evaluation</span></p></div>
-          <div><h3>Core CS</h3><p class="chips"><span>DSA</span><span>OOP</span><span>DBMS</span><span>Operating Systems</span><span>Computer Networks</span></p></div>
+        <header class="sec-head reveal">
+          <p class="kicker"><span>04</span> Skills</p>
+          <h2>Toolbox, mapped</h2>
+          <p class="sub-lead">Hover or tap any technology to see what it is and which of my projects use it.</p>
+        </header>
+
+        <div class="skillmap reveal">
+          <aside class="inspector" id="inspector" aria-live="polite">
+            <p class="mono ins-cat" id="insCat">// inspector</p>
+            <h3 id="insName">Select a technology</h3>
+            <p id="insDesc">Each chip below carries a short note. Projects that use it are listed here, taken from the cards in the Projects section.</p>
+            <p class="ins-used mono" id="insUsed"></p>
+          </aside>
+
+          <div class="clusters">
+            <section class="cluster" aria-labelledby="sk1">
+              <h3 id="sk1"><i>01</i> Generative AI</h3>
+              <ul>
+                <li><button class="sk" type="button" data-d="Large language models called through APIs (Gemini, Groq) to power reasoning and generation inside product features.">LLMs (Gemini, Groq)</button></li>
+                <li><button class="sk" type="button" data-d="LLM-driven programs that plan, choose tools and take multi-step actions toward a goal." data-k="agents">AI Agents</button></li>
+                <li><button class="sk" type="button" data-d="An open standard that lets AI assistants discover and call external tools and data sources through one common interface." data-k="mcp">Model Context Protocol</button></li>
+                <li><button class="sk" type="button" data-d="The model returns a structured request to run a named function; the server validates it, executes it and feeds the result back.">Tool / Function Calling</button></li>
+                <li><button class="sk" type="button" data-d="Writing instructions and context so model output is reliable, structured and on-task.">Prompt Engineering</button></li>
+                <li><button class="sk" type="button" data-d="Explicit user confirmation before an AI action changes data, so people stay in control of agents.">Human-in-the-Loop</button></li>
+              </ul>
+            </section>
+            <section class="cluster" aria-labelledby="sk2">
+              <h3 id="sk2"><i>02</i> Languages</h3>
+              <ul>
+                <li><button class="sk" type="button" data-d="My main language for ML, APIs (FastAPI, Flask) and AI backends." data-k="python">Python</button></li>
+                <li><button class="sk" type="button" data-d="Typed JavaScript for full-stack product code and backend services." data-k="typescript">TypeScript</button></li>
+                <li><button class="sk" type="button" data-d="The language of the web; used for front-end work since my first internships." data-k="javascript">JavaScript</button></li>
+                <li><button class="sk" type="button" data-d="Querying and modelling relational data.">SQL</button></li>
+                <li><button class="sk" type="button" data-d="Object-oriented language I use for Spring Boot services and CLI applications." data-k="java">Java</button></li>
+                <li><button class="sk" type="button" data-d="Systems language that is part of my core programming toolkit.">C++</button></li>
+              </ul>
+            </section>
+            <section class="cluster" aria-labelledby="sk3">
+              <h3 id="sk3"><i>03</i> Backend &amp; Data</h3>
+              <ul>
+                <li><button class="sk" type="button" data-d="Resource-oriented HTTP APIs.">REST</button></li>
+                <li><button class="sk" type="button" data-d="End-to-end typed APIs between a TypeScript client and server." data-k="trpc">tRPC</button></li>
+                <li><button class="sk" type="button" data-d="Lightweight Python web framework.">Flask</button></li>
+                <li><button class="sk" type="button" data-d="TypeScript-first schema validation, used to validate inputs on every endpoint." data-k="zod">Zod</button></li>
+                <li><button class="sk" type="button" data-d="Relational database; the main store behind my production platforms." data-k="postgresql">PostgreSQL</button></li>
+                <li><button class="sk" type="button" data-d="Popular open-source relational database.">MySQL</button></li>
+                <li><button class="sk" type="button" data-d="Embedded file-based SQL database.">SQLite</button></li>
+                <li><button class="sk" type="button" data-d="Type-safe ORM and migrations for TypeScript." data-k="prisma">Prisma</button></li>
+                <li><button class="sk" type="button" data-d="Lightweight, SQL-like TypeScript ORM." data-k="drizzle">Drizzle ORM</button></li>
+                <li><button class="sk" type="button" data-d="Containers for reproducible builds and deployment." data-k="docker">Docker</button></li>
+              </ul>
+            </section>
+            <section class="cluster" aria-labelledby="sk4">
+              <h3 id="sk4"><i>04</i> Frameworks</h3>
+              <ul>
+                <li><button class="sk" type="button" data-d="React framework for full-stack web apps." data-k="nextjs">Next.js</button></li>
+                <li><button class="sk" type="button" data-d="Component-based UI library." data-k="react">React</button></li>
+                <li><button class="sk" type="button" data-d="Turns Python scripts into interactive web apps; used for demo front ends." data-k="streamlit">Streamlit</button></li>
+                <li><button class="sk" type="button" data-d="Java framework for production-style REST services." data-k="springboot">Spring Boot</button></li>
+              </ul>
+            </section>
+            <section class="cluster" aria-labelledby="sk5">
+              <h3 id="sk5"><i>05</i> Security &amp; Integrations</h3>
+              <ul>
+                <li><button class="sk" type="button" data-d="Delegated authorization: lets an agent act on a user's Google or Microsoft data with scoped, revocable tokens." data-k="oauth">OAuth 2.0</button></li>
+                <li><button class="sk" type="button" data-d="Authenticating callers of an API or MCP server with managed keys.">API-Key Auth</button></li>
+                <li><button class="sk" type="button" data-d="Capping how often a caller can use an endpoint, applied per API key.">Rate Limiting</button></li>
+                <li><button class="sk" type="button" data-d="Tools that check the calling user's permissions on the server before running.">Permission-Aware Tools</button></li>
+              </ul>
+            </section>
+            <section class="cluster" aria-labelledby="sk6">
+              <h3 id="sk6"><i>06</i> Testing &amp; DevOps</h3>
+              <ul>
+                <li><button class="sk" type="button" data-d="Fast unit-test runner for TypeScript projects." data-k="vitest">Vitest</button></li>
+                <li><button class="sk" type="button" data-d="Browser-driven end-to-end tests covering real user flows." data-k="playwright">Playwright E2E</button></li>
+                <li><button class="sk" type="button" data-d="Automated checks (tests, type-checks) on every push." data-k="ci">CI Pipelines</button></li>
+                <li><button class="sk" type="button" data-d="Version control and collaboration through peer-reviewed pull requests.">Git &amp; GitHub</button></li>
+                <li><button class="sk" type="button" data-d="Exploring and testing HTTP APIs.">Postman</button></li>
+              </ul>
+            </section>
+            <section class="cluster" aria-labelledby="sk7">
+              <h3 id="sk7"><i>07</i> ML &amp; Data Science</h3>
+              <ul>
+                <li><button class="sk" type="button" data-d="Python machine-learning library for classical models, pipelines and evaluation." data-k="sklearn">Scikit-learn</button></li>
+                <li><button class="sk" type="button" data-d="Tabular data manipulation and analysis.">Pandas</button></li>
+                <li><button class="sk" type="button" data-d="Numerical arrays and vector maths.">NumPy</button></li>
+                <li><button class="sk" type="button" data-d="Natural-language toolkit for text processing.">NLTK</button></li>
+                <li><button class="sk" type="button" data-d="Plotting library for exploring data.">Matplotlib</button></li>
+                <li><button class="sk" type="button" data-d="Term-frequency weighting that turns text into vectors for similarity and classification." data-k="tfidf">TF-IDF</button></li>
+                <li><button class="sk" type="button" data-d="Held-out splits, cross-validation and precision/recall/F1 to judge a model honestly.">Model Evaluation</button></li>
+              </ul>
+            </section>
+            <section class="cluster" aria-labelledby="sk8">
+              <h3 id="sk8"><i>08</i> Core CS</h3>
+              <ul>
+                <li><button class="sk" type="button" data-d="Data structures and algorithms.">DSA</button></li>
+                <li><button class="sk" type="button" data-d="Object-oriented design.">OOP</button></li>
+                <li><button class="sk" type="button" data-d="Database management systems.">DBMS</button></li>
+                <li><button class="sk" type="button" data-d="Operating systems fundamentals.">Operating Systems</button></li>
+                <li><button class="sk" type="button" data-d="Computer networks fundamentals.">Computer Networks</button></li>
+              </ul>
+            </section>
+          </div>
         </div>
       </div>
     </section>
@@ -335,46 +567,62 @@
     <!-- EDUCATION -->
     <section class="section" id="education">
       <div class="wrap">
-        <div class="reveal">
-          <p class="kicker">Education &amp; recognition</p>
+        <header class="sec-head reveal">
+          <p class="kicker"><span>05</span> Education &amp; recognition</p>
           <h2>Learning &amp; milestones</h2>
-        </div>
-        <div class="trio">
-          <div class="panel reveal">
-            <h3>Education</h3>
-            <p><strong>Integrated B.Tech + M.Tech, Information Technology</strong></p>
+        </header>
+
+        <div class="edu">
+          <article class="edu-main reveal">
+            <p class="mono ed-label">Education</p>
+            <h3>Integrated B.Tech + M.Tech, Information Technology</h3>
             <p>IIPS, Devi Ahilya Vishwavidyalaya (DAVV), Indore</p>
-            <p class="muted">2023 – 2028 (expected) · CGPA 8.78 / 10</p>
-          </div>
-          <div class="panel reveal">
-            <h3>Certifications</h3>
+            <p class="muted">2023 – 2028 (expected)</p>
+            <div class="cgpa"><b>8.78</b><span>CGPA<br>out of 10</span></div>
+          </article>
+          <article class="edu-side reveal" style="--d:.08s">
+            <p class="mono ed-label">Certifications</p>
             <ul>
               <li>Microsoft Azure AI Fundamentals (AI-900)</li>
               <li>Microsoft Copilot Workshop</li>
               <li>Data Structures &amp; Algorithms Training</li>
             </ul>
-          </div>
-          <div class="panel reveal">
-            <h3>Awards</h3>
+          </article>
+          <article class="edu-side reveal" style="--d:.16s">
+            <p class="mono ed-label">Awards &amp; activities</p>
             <ul>
-              <li>Top 10, HackVento Hackathon</li>
+              <li><strong>Top 10</strong>, HackVento Hackathon</li>
               <li>Project Coordinator, Internship with Mayor Program, Indore Municipal Corporation</li>
             </ul>
-          </div>
+          </article>
         </div>
       </div>
     </section>
 
+    <div class="marquee" aria-hidden="true">
+      <div class="track">
+        <span>LLM AGENTS</span><span>MCP CONNECTORS</span><span>OAUTH 2.0</span><span>TOOL CALLING</span><span>HUMAN-IN-THE-LOOP</span><span>PYTHON</span><span>TYPESCRIPT</span>
+        <span>LLM AGENTS</span><span>MCP CONNECTORS</span><span>OAUTH 2.0</span><span>TOOL CALLING</span><span>HUMAN-IN-THE-LOOP</span><span>PYTHON</span><span>TYPESCRIPT</span>
+      </div>
+    </div>
+
     <!-- CONTACT -->
     <section class="section contact" id="contact">
-      <div class="wrap reveal center">
-        <p class="kicker">Contact</p>
-        <h2>Let's build something useful</h2>
-        <p class="sub-lead">I'm open to AI/ML engineering roles, agent and MCP projects, and collaborations. The fastest way to reach me is email.</p>
-        <div class="btns center-btns">
-          <a class="btn primary" href="mailto:naveenvashist2004@gmail.com">naveenvashist2004@gmail.com</a>
-          <a class="btn" href="https://www.linkedin.com/in/naveen-vashist-a9a150278" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="btn" href="https://github.com/naveenvashist27" target="_blank" rel="noopener">GitHub</a>
+      <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="wrap center">
+        <p class="kicker reveal"><span>06</span> Contact</p>
+        <h2 class="reveal">Have an interesting<br>problem to <em>solve?</em></h2>
+        <p class="sub-lead reveal">I'm open to AI/ML engineering roles, agent and MCP projects, and collaborations. The fastest way to reach me is email.</p>
+        <div class="mail reveal">
+          <a class="mega" href="mailto:naveenvashist2004@gmail.com">naveenvashist2004@gmail.com</a>
+          <button class="copy" id="copyMail" type="button" data-mail="naveenvashist2004@gmail.com">Copy</button>
+          <span class="sr-only" id="copyMsg" role="status"></span>
+        </div>
+        <div class="btns center-btns reveal">
+          <a class="btn primary magnetic" href="mailto:naveenvashist2004@gmail.com">Send an email</a>
+          <a class="btn magnetic" href="https://www.linkedin.com/in/naveen-vashist-a9a150278" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn magnetic" href="https://github.com/naveenvashist27" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn magnetic" href="Naveen_Vashist_Resume.pdf" download>Download résumé</a>
         </div>
         <p class="muted loc">Based in Indore, India · Working with a team headquartered in Dubai, UAE</p>
       </div>
@@ -386,6 +634,6 @@
     <a href="#home">Back to top ↑</a>
   </footer>
 
-  <script src="script.js"></script>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>
