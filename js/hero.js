@@ -1,4 +1,4 @@
-import { $, $$, reduceMotion, finePointer } from './util.js';
+import { $, $$, reduceMotion, finePointer, onReady } from './util.js';
 
 const ROLES = ['AI/ML Engineer', 'LLM agent builder', 'MCP connector developer', 'Python & TypeScript engineer'];
 
@@ -14,8 +14,8 @@ export function initHero() {
       if (dir === 1 && n === ROLES[i].length) { dir = -1; wait = 24; }
       else if (dir === -1 && n === 0) { i = (i + 1) % ROLES.length; dir = 1; }
     };
-    wait = 60;
-    setInterval(tick, 60);
+    wait = 40;
+    onReady(() => setInterval(tick, 60));
   }
 
   // pointer parallax on the portrait stage

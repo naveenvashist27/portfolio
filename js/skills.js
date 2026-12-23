@@ -19,7 +19,9 @@ export function initSkills() {
     const k = chip.dataset.k;
     const hits = k ? projects.filter((p) => p.tech.includes(k)).map((p) => p.name) : [];
     used.textContent = hits.length ? 'used in → ' + hits.join(' · ') : '';
+    window.dispatchEvent(new CustomEvent('skill:select', { detail: chip }));
   };
+  window.addEventListener('skill:hover', (e) => show(e.detail)); // from the 3D constellation
   chips.forEach((c) => {
     c.addEventListener('mouseenter', () => show(c));
     c.addEventListener('focus', () => show(c));

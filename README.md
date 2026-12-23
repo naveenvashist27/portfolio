@@ -4,35 +4,39 @@ Personal portfolio of Naveen Vashist, AI/ML Engineer (LLM agents, MCP, OAuth 2.0
 
 Live: https://naveenvashist27.github.io/portfolio/
 
-## Stack
-Plain HTML, CSS and JavaScript (ES modules). **No dependencies and no build step**, so it deploys as-is on GitHub Pages. Fonts (Inter, JetBrains Mono, Space Grotesk) load from Google Fonts.
+## The experience
+1. **Cinematic intro** — a pure black screen, a single spark of light, then **NAVEEN VASHIST** appears letter by letter as real extruded 3D type (Three.js `TextGeometry`, metallic material, environment reflections, rim lights, a travelling light sweep, shadows, a slow camera dolly) inside a particle environment with depth-of-field dust, linked glowing nodes and light shafts. *Enter experience* dissolves the letters into particles and flies the camera into the site.
+2. **Hero** — your photo inside a rotating 3D neural network (edges carry light pulses; nodes and edges react to the cursor) with a gyroscope of rings.
+3. **About** — a rotating neural lattice that turns with scroll. **Skills** — an interactive 3D constellation linked to the inspector below. **Contact** — a particle galaxy. **Experience** — depth timeline (GSAP ScrollTrigger). **Projects** — perspective-tilt cards with depth layers and a moving highlight.
 
-## Highlights
-- Canvas knowledge-graph hero with the real portrait, orbiting labels and pointer parallax
-- Interactive pipeline: follow an AI action (request, LLM, MCP, authorization, human approval, audit) or a document workflow; hover for the purpose, click for details
-- Project showcase with an architecture diagram per production project, and a bento grid of open-source projects with live demo links
-- Skill map with an inspector that shows what each technology is and which projects use it
-- Loader, scroll progress, sliding nav indicator, scroll reveals, magnetic buttons and cursor follower
-- Respects `prefers-reduced-motion`; custom cursor only on fine pointers; the native cursor is never hidden
+One fixed WebGL canvas renders every section into its own region of the page (viewport + scissor), so the whole site uses a single WebGL context after the intro's is released.
+
+## Behaviour and safety nets
+- **Skip intro** button, `Esc`, or press `Enter`/scroll/swipe to enter. Returning visitors (within 14 days) skip it automatically; *Replay intro* in the footer, or `?intro` in the URL, brings it back.
+- `prefers-reduced-motion`: no intro, no animation loops (3D scenes render still frames).
+- **No WebGL / slow load (9 s)**: a CSS-only 3D letter reveal replaces the intro and the 3D slots hide; the rest of the site is unchanged.
+- The page behind the intro is `inert` until the visitor enters. A black screen with a pulsing dot is shown while assets load.
+- Mobile: fewer particles, lower pixel ratio, no shadows.
+
+## Stack
+Plain HTML, CSS and ES modules, **no build step**. Libraries are vendored in `vendor/`:
+three.js r188 (tree-shaken bundle, ~157 KB gzipped), GSAP + ScrollTrigger, and a 8 KB typeface JSON generated from Space Grotesk Bold. See `vendor/README.md`.
 
 ## Structure
-- `index.html` — all content and semantic markup
-- `style.css` — design tokens and responsive layout
-- `js/main.js` — entry point; loads the modules below, each isolated so one failure cannot break the page
-  - `loader.js`, `nav.js`, `reveal.js`, `hero.js`, `network.js` (canvas), `pipeline.js`, `showcase.js`, `skills.js`, `cursor.js`, `contact.js`, `util.js`
-- `assets/` — portrait and favicon
-- `Naveen_Vashist_Resume.pdf` — downloadable résumé
+- `index.html` — all content, importless; intro markup; 3D slots
+- `style.css` — design tokens (black, silver, electric cyan, deep blue), layout, intro, 3D layer
+- `js/main.js` — entry; decides intro vs. straight to site
+- `js/gl/intro.js` — the cinematic intro; `js/gl/engine.js` — shared renderer + views; `js/gl/views/*` — hero, about, skills, contact, background; `js/gl/shared.js` — shaders and helpers
+- `js/motion.js` — GSAP/ScrollTrigger and card tilt; `nav.js`, `reveal.js`, `pipeline.js`, `showcase.js`, `skills.js`, `cursor.js`, `contact.js`, `hero.js`
+- `assets/` — portrait, favicon, 3D typeface; `Naveen_Vashist_Resume.pdf`
 
 ## Run locally
-ES modules need an HTTP server (opening `index.html` from the file system will not load them):
+ES modules need an HTTP server:
 
 ```
 python -m http.server 8000
 ```
-then open http://localhost:8000/
+then open http://localhost:8000/ (add `?intro` to force the intro, `?nointro` to skip it).
 
 ## Deploy
-Push to `main`; GitHub Pages (Settings → Pages → Deploy from branch → `main` / root) serves it at `/portfolio/`. All paths are relative, so no base-path configuration is needed.
-
-## Updating content
-Edit the text in `index.html`. Pipeline steps live in `js/pipeline.js`; each skill's description is its `data-d` attribute in `index.html`. Replace the PDF when the résumé changes.
+Push to `main`; GitHub Pages serves it at `/portfolio/`. All paths are relative.

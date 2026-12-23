@@ -6,10 +6,11 @@
   <title>Naveen Vashist — AI/ML Engineer | LLM Agents &amp; MCP</title>
   <meta name="description" content="Naveen Vashist is an AI/ML Engineer in Indore, India, building LLM-powered agents, MCP connectors and secure OAuth 2.0 integrations in Python and TypeScript.">
   <meta name="author" content="Naveen Vashist">
-  <meta name="theme-color" content="#07090d">
+  <meta name="theme-color" content="#000000">
   <link rel="canonical" href="https://naveenvashist27.github.io/portfolio/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/naveen.webp" type="image/webp">
+  <link rel="modulepreload" href="js/main.js">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Naveen Vashist — AI/ML Engineer">
@@ -25,7 +26,21 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <script>document.documentElement.className = 'js';</script>
+  <script>
+    // Decide before first paint: returning visitors, reduced-motion users and ?nointro skip the intro.
+    (function () {
+      var d = document.documentElement;
+      d.classList.remove('no-js'); d.classList.add('js');
+      var skip = false;
+      try {
+        var seen = Number(localStorage.getItem('nv-intro-seen'));
+        var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var force = /[?&]intro(=|&|$)/.test(location.search);
+        skip = !force && (reduce || (seen && Date.now() - seen < 14 * 864e5) || /[?&]nointro/.test(location.search));
+      } catch (e) {}
+      d.classList.add(skip ? 'intro-off' : 'intro-lock');
+    })();
+  </script>
 
   <script type="application/ld+json">
   {
@@ -48,10 +63,18 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <div class="loader" id="loader" aria-hidden="true">
-    <span class="loader-mark">naveen<span>.</span>vashist</span>
-    <i class="loader-bar"></i>
+  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Naveen Vashist, introduction">
+    <canvas id="introCanvas" aria-hidden="true"></canvas>
+    <span class="intro-dot" aria-hidden="true"></span>
+    <div class="intro-name" role="img" aria-label="Naveen Vashist"></div>
+    <div class="intro-ui">
+      <p class="intro-sub mono">AI ENGINEER <i>|</i> LLMs <i>|</i> RAG <i>|</i> AGENTIC AI</p>
+      <p class="intro-tag">Engineering Intelligence. Building What's Next.</p>
+      <button class="intro-enter" id="introEnter" type="button"><span>Enter experience</span><i aria-hidden="true"></i></button>
+    </div>
+    <button class="intro-skip mono" id="introSkip" type="button">Skip intro <span aria-hidden="true">›</span></button>
   </div>
+  <canvas class="gl" id="gl" aria-hidden="true"></canvas>
   <div class="progress" id="progress" aria-hidden="true"></div>
   <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
   <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
@@ -77,7 +100,6 @@
   <main id="main">
     <!-- HERO -->
     <section class="hero" id="home">
-      <canvas class="net" id="net" aria-hidden="true"></canvas>
       <div class="hero-vignette" aria-hidden="true"></div>
 
       <div class="wrap hero-grid">
@@ -102,6 +124,7 @@
         </div>
 
         <div class="stage in-up" style="--d:.5s" id="stage">
+          <div class="gl-slot" id="heroGL" aria-hidden="true"></div>
           <div class="orbit o1" aria-hidden="true">
             <b style="--a:20deg"><i>LLM</i></b>
             <b style="--a:200deg"><i>Agents</i></b>
@@ -135,9 +158,12 @@
     <!-- ABOUT -->
     <section class="section" id="about">
       <div class="wrap">
-        <header class="sec-head reveal">
-          <p class="kicker"><span>01</span> About</p>
-          <h2>Making LLMs useful <em>and</em> trustworthy</h2>
+        <header class="sec-head sec-head--split reveal">
+          <div>
+            <p class="kicker"><span>01</span> About</p>
+            <h2>Making LLMs useful <em>and</em> trustworthy</h2>
+          </div>
+          <div class="about-3d" id="about3d" aria-hidden="true"></div>
         </header>
 
         <div class="about-grid">
@@ -330,7 +356,7 @@
         </div>
 
         <div class="bento">
-          <article class="oss oss-spam reveal" data-name="SMS Spam Detector" data-tech="python sklearn fastapi docker streamlit tfidf">
+          <article data-tilt class="oss oss-spam reveal" data-name="SMS Spam Detector" data-tech="python sklearn fastapi docker streamlit tfidf">
             <div class="oss-viz">
               <div class="metric"><b>97.97<small>%</small></b><span>accuracy · 0.92 spam F1 on held-out data</span></div>
               <div class="msgs" aria-hidden="true">
@@ -354,7 +380,7 @@
             </div>
           </article>
 
-          <article class="oss oss-portal reveal" data-name="IIPS Placement Portal" data-tech="fastapi postgresql react docker python">
+          <article data-tilt class="oss oss-portal reveal" data-name="IIPS Placement Portal" data-tech="fastapi postgresql react docker python">
             <div class="oss-viz">
               <div class="metric"><b>83</b><span>backend tests on Postgres · in production at IIPS</span></div>
             </div>
@@ -375,7 +401,7 @@
             </div>
           </article>
 
-          <article class="oss reveal" data-name="Lead Intelligence Engine" data-tech="fastapi nextjs postgresql python">
+          <article data-tilt class="oss reveal" data-name="Lead Intelligence Engine" data-tech="fastapi nextjs postgresql python">
             <div class="oss-viz"><div class="metric"><b>5</b><span>factor explainable score · 33 tests</span></div></div>
             <div class="oss-body">
               <p class="card-tag">Sales Intelligence</p>
@@ -390,7 +416,7 @@
             </div>
           </article>
 
-          <article class="oss reveal" data-name="Resume Analyser" data-tech="python sklearn fastapi streamlit tfidf docker">
+          <article data-tilt class="oss reveal" data-name="Resume Analyser" data-tech="python sklearn fastapi streamlit tfidf docker">
             <div class="oss-viz"><div class="metric"><b>27</b><span>tests · Docker &amp; CI</span></div></div>
             <div class="oss-body">
               <p class="card-tag">NLP · Hiring</p>
@@ -405,7 +431,7 @@
             </div>
           </article>
 
-          <article class="oss reveal" data-name="Library Management API" data-tech="java springboot postgresql docker">
+          <article data-tilt class="oss reveal" data-name="Library Management API" data-tech="java springboot postgresql docker">
             <div class="oss-viz"><div class="metric"><b>93<small>%</small></b><span>line coverage · 56 tests</span></div></div>
             <div class="oss-body">
               <p class="card-tag">Backend · Java</p>
@@ -420,7 +446,7 @@
             </div>
           </article>
 
-          <article class="oss reveal" data-name="Train Booking System" data-tech="java">
+          <article data-tilt class="oss reveal" data-name="Train Booking System" data-tech="java">
             <div class="oss-viz"><div class="metric"><b>27</b><span>JUnit 5 tests · runnable jar</span></div></div>
             <div class="oss-body">
               <p class="card-tag">Java · CLI</p>
@@ -462,6 +488,11 @@
           <h2>Toolbox, mapped</h2>
           <p class="sub-lead">Hover or tap any technology to see what it is and which of my projects use it.</p>
         </header>
+
+        <div class="skills3d reveal" id="skills3d" aria-hidden="true">
+          <span class="gl-tip mono" id="glTip"></span>
+          <span class="skills3d-hint mono">hover a star · each cluster is a hub</span>
+        </div>
 
         <div class="skillmap reveal">
           <aside class="inspector" id="inspector" aria-live="polite">
@@ -608,6 +639,7 @@
 
     <!-- CONTACT -->
     <section class="section contact" id="contact">
+      <div class="gl-slot" id="contactGL" aria-hidden="true"></div>
       <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="wrap center">
         <p class="kicker reveal"><span>06</span> Contact</p>
@@ -631,9 +663,11 @@
 
   <footer class="footer">
     <p>© <span id="year">2026</span> Naveen Vashist</p>
-    <a href="#home">Back to top ↑</a>
+    <span class="foot-links"><button id="replayIntro" class="linklike" type="button">Replay intro</button><a href="#home">Back to top ↑</a></span>
   </footer>
 
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>
