@@ -4,6 +4,8 @@ Personal portfolio of Naveen Vashist, AI/ML Engineer (LLM agents, MCP, OAuth 2.0
 
 Live: https://naveenvashist27.github.io/portfolio/
 
+[![Portfolio home page: name, role, a 3D neural network around the portrait and headline stats](assets/preview.jpg)](https://naveenvashist27.github.io/portfolio/)
+
 ## The experience
 1. **Cinematic intro** — a pure black screen, a single spark of light, then **NAVEEN VASHIST** appears letter by letter as real extruded 3D type (Three.js `TextGeometry`, metallic material, environment reflections, rim lights, a travelling light sweep, shadows, a slow camera dolly) inside a particle environment with depth-of-field dust, linked glowing nodes and light shafts. *Enter experience* dissolves the letters into particles and flies the camera into the site.
 2. **Hero** — your photo inside a rotating 3D neural network (edges carry light pulses; nodes and edges react to the cursor) with a gyroscope of rings.
